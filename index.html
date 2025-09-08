@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic Tĩnh: Sinh Lý Hệ Tuần Hoàn</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #F8F9FA;
+            --color-text: #212529;
+            --color-primary: #005f73;
+            --color-secondary: #0a9396;
+            --color-accent: #94d2bd;
+            --color-highlight: #ee9b00;
+            --color-danger: #ae2012;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 450px;
+            }
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
+            padding: 1.5rem;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            border: 1px solid #e9ecef;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--color-accent);
+            border-radius: 2px;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            margin-top: 0.75rem;
+            opacity: 0.9;
+        }
+        details {
+            background-color: #f8f9fa;
+            border-radius: 0.5rem;
+            border: 1px solid #dee2e6;
+            margin-top: 1rem;
+        }
+        summary {
+            font-weight: 600;
+            color: var(--color-primary);
+            padding: 1rem;
+            cursor: pointer;
+            list-style: none;
+            position: relative;
+        }
+        summary::-webkit-details-marker {
+            display: none;
+        }
+        summary::after {
+            content: '+';
+            position: absolute;
+            right: 1rem;
+            font-size: 1.5rem;
+            transition: transform 0.2s;
+        }
+        details[open] summary::after {
+            transform: rotate(45deg);
+        }
+        .details-content {
+            padding: 0 1rem 1rem 1rem;
+            color: #495057;
+            line-height: 1.6;
+        }
+        .details-content strong {
+            color: var(--color-text);
+        }
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-16 animate-on-scroll">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-500 mb-4">Hành Trình Của Dòng Máu</h1>
+            <p class="text-lg text-gray-600">Khám phá chi tiết Sinh lý Hệ Tuần hoàn</p>
+        </header>
+
+        <section id="heart" class="mb-16">
+            <h2 class="section-title animate-on-scroll">I. Động Cơ Của Sự Sống: Trái Tim</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <div class="stat-card animate-on-scroll">
+                    <div class="stat-number" data-target="75">0</div>
+                    <div class="stat-label">Nhịp/phút (Lúc nghỉ)</div>
+                </div>
+                <div class="stat-card animate-on-scroll" style="transition-delay: 100ms;">
+                    <div class="stat-number" data-target="5">0</div>
+                    <div class="stat-label">Cung Lượng Tim/phút (Lít)</div>
+                </div>
+                <div class="stat-card animate-on-scroll" style="transition-delay: 200ms;">
+                    <div class="stat-number" data-target="0.8">0</div>
+                    <div class="stat-label">Thời Gian Chu Kỳ Tim (giây)</div>
+                </div>
+            </div>
+
+            <div class="card mb-8 animate-on-scroll">
+                <h3 class="text-xl font-bold mb-4 text-[var(--color-primary)]">Chu Kỳ Hoạt Động Của Tim (Tích hợp)</h3>
+                <p class="mb-4 text-gray-600">Biểu đồ thể hiện mối tương quan giữa áp suất (tâm thất, nhĩ, ĐM chủ), thể tích tâm thất, điện tâm đồ (ECG) và tâm thanh đồ (tiếng tim) trong một chu kỳ tim.</p>
+                <div class="chart-container h-[500px] md:h-[600px]">
+                    <canvas id="cardiacCycleChart"></canvas>
+                </div>
+                <details>
+                    <summary>✨ Giải thích sâu về Chu kỳ tim</summary>
+                    <div class="details-content">
+                        <p>Chu kỳ tim là một chuỗi các sự kiện điện học và cơ học xảy ra trong một nhịp tim, giúp bơm máu đi khắp cơ thể. Nó bao gồm hai giai đoạn chính: tâm trương (tim giãn ra và đổ đầy máu) và tâm thu (tim co lại và tống máu đi).</p>
+                        <strong>1. Giai đoạn Tâm trương (Diastole):</strong>
+                        <ul>
+                            <li><strong>Giãn đẳng tích:</strong> Ngay sau khi tống máu, tâm thất giãn ra, áp suất giảm nhanh. Khi áp suất thất thấp hơn áp suất động mạch, van tổ chim (chủ và phổi) đóng lại, tạo ra tiếng tim thứ hai (T2). Lúc này, cả van nhĩ-thất và van tổ chim đều đóng, thể tích thất không đổi.</li>
+                            <li><strong>Đổ đầy thất:</strong> Khi áp suất thất thấp hơn áp suất nhĩ, van nhĩ-thất (hai lá và ba lá) mở ra. Máu chảy nhanh từ nhĩ xuống thất một cách thụ động (thì đầy thất nhanh), sau đó chậm lại (thì đầy thất chậm). Giai đoạn này chiếm phần lớn thời gian đổ đầy thất.</li>
+                        </ul>
+                        <strong>2. Giai đoạn Tâm thu (Systole):</strong>
+                        <ul>
+                            <li><strong>Nhĩ thu:</strong> Tâm nhĩ co bóp, "đẩy nốt" khoảng 20-30% lượng máu còn lại xuống tâm thất. Sóng P trên ECG biểu thị sự khử cực của nhĩ, ngay trước khi nhĩ co.</li>
+                            <li><strong>Co đẳng tích:</strong> Tâm thất bắt đầu co, áp suất tăng vọt. Khi áp suất thất vượt áp suất nhĩ, van nhĩ-thất đóng lại, tạo ra tiếng tim thứ nhất (T1). Lúc này, cả hai bộ van đều đóng, tâm thất co nhưng thể tích không đổi. Phức bộ QRS trên ECG biểu thị sự khử cực của thất.</li>
+                            <li><strong>Tống máu:</strong> Khi áp suất thất vượt áp suất động mạch, van tổ chim mở ra. Máu được tống mạnh vào động mạch chủ và động mạch phổi.</li>
+                        </ul>
+                        <strong>Ý nghĩa lâm sàng:</strong> Việc lắng nghe các tiếng tim (T1, T2) và các tiếng bất thường (tiếng thổi) giúp chẩn đoán các bệnh lý về van tim. Ví dụ, tiếng thổi ở thì tâm thu có thể gợi ý hẹp van tổ chim hoặc hở van nhĩ-thất. ECG giúp đánh giá các rối loạn nhịp và các vấn đề về dẫn truyền.
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section id="vessels" class="mb-16">
+            <h2 class="section-title animate-on-scroll">II. Mạng Lưới Mạch Máu & Huyết Áp</h2>
+             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="card animate-on-scroll">
+                    <h3 class="text-xl font-bold mb-4 text-[var(--color-primary)]">Các Yếu Tố Quyết Định Huyết Áp</h3>
+                    <p class="mb-4 text-gray-600">Huyết áp (P) là tích của cung lượng tim (Q) và sức cản ngoại vi (R). Bán kính mạch máu (r) là yếu tố ảnh hưởng lớn nhất đến sức cản (R ∝ 1/r⁴).</p>
+                    <div class="chart-container h-80">
+                        <canvas id="bpFactorsChart"></canvas>
+                    </div>
+                     <details>
+                        <summary>✨ Giải thích sâu về các yếu tố quyết định huyết áp</summary>
+                        <div class="details-content">
+                            <p>Huyết áp động mạch (HA) là áp lực của máu lên thành động mạch, được quyết định bởi hai yếu tố chính theo công thức vật lý: <strong>HA = Q x R</strong></p>
+                            <strong>1. Cung lượng tim (Q - Cardiac Output):</strong> Là lượng máu tim bơm ra trong một phút.
+                            <ul>
+                                <li><strong>Q = Thể tích nhát bóp (SV) x Tần số tim (HR).</strong></li>
+                                <li><strong>Thể tích nhát bóp (SV):</strong> Lượng máu bơm ra trong mỗi lần co. Phụ thuộc vào sức co bóp của tim (cơ chế Frank-Starling) và lượng máu về tim (tiền gánh).</li>
+                                <li><strong>Tần số tim (HR):</strong> Số nhịp đập mỗi phút, được điều hòa bởi hệ thần kinh tự chủ.</li>
+                            </ul>
+                            <strong>2. Sức cản ngoại vi (R - Peripheral Resistance):</strong> Là sức cản mà máu gặp phải khi chảy trong hệ thống mạch máu, chủ yếu ở các tiểu động mạch.
+                            <ul>
+                                <li>Theo định luật Poiseuille, sức cản (R) tỷ lệ nghịch với lũy thừa bậc 4 của bán kính mạch máu (r⁴). Điều này có nghĩa là một thay đổi nhỏ ở bán kính tiểu động mạch sẽ gây ra thay đổi rất lớn về sức cản và huyết áp. Đây là mục tiêu chính của nhiều loại thuốc hạ áp.</li>
+                                <li>Các yếu tố khác ảnh hưởng đến R bao gồm độ quánh của máu (hematocrit, protein) và chiều dài toàn bộ mạch máu.</li>
+                            </ul>
+                            <strong>Ý nghĩa lâm sàng:</strong> Việc điều trị tăng huyết áp tập trung vào việc giảm một hoặc cả hai yếu tố trên.
+                            <ul>
+                                <li><strong>Thuốc lợi tiểu:</strong> Giảm thể tích máu -> giảm Q.</li>
+                                <li><strong>Thuốc chẹn beta:</strong> Giảm tần số tim và sức co bóp -> giảm Q.</li>
+                                <li><strong>Thuốc giãn mạch (chẹn kênh canxi, ức chế men chuyển):</strong> Giảm sức cản ngoại vi R.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </div>
+                <div class="card animate-on-scroll" style="transition-delay: 150ms;">
+                    <h3 class="text-xl font-bold mb-4 text-[var(--color-primary)]">Tính Đàn Hồi (Hiệu ứng Windkessel)</h3>
+                    <p class="mb-4 text-gray-600">Động mạch lớn giãn ra trong tâm thu và co lại trong tâm trương, biến dòng máu ngắt quãng từ tim thành dòng chảy liên tục ở ngoại vi.</p>
+                    <div class="flex flex-col items-center justify-center h-80">
+                        <div class="w-full max-w-sm">
+                            <p class="text-center font-semibold text-[var(--color-primary)] mb-2">Tâm Thu: Tim Bơm Máu</p>
+                            <div class="h-16 bg-[var(--color-secondary)] rounded-full flex items-center justify-center text-white font-bold text-lg transition-transform duration-300 ease-in-out scale-x-125">ĐM Giãn Ra (Dự trữ NL)</div>
+                            <p class="text-center font-semibold text-[var(--color-primary)] mt-8 mb-2">Tâm Trương: Tim Giãn Nghỉ</p>
+                            <div class="h-16 bg-[var(--color-primary)] rounded-full flex items-center justify-center text-white font-bold text-lg transition-transform duration-300 ease-in-out">ĐM Co Lại (Giải phóng NL)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="regulation" class="mb-16">
+            <h2 class="section-title animate-on-scroll">III. Cơ Chế Điều Hòa Tuần Hoàn</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                 <div class="card animate-on-scroll">
+                    <h3 class="text-xl font-bold mb-4 text-[var(--color-primary)]">Điều Hòa Nhanh: Phản Xạ Giảm Áp</h3>
+                    <p class="mb-4 text-gray-600">Khi huyết áp tăng, các baroreceptor bị kích thích, gây ra phản xạ làm chậm nhịp tim và giãn mạch để đưa huyết áp về bình thường.</p>
+                     <details>
+                        <summary>✨ Giải thích sâu về Phản xạ giảm áp</summary>
+                        <div class="details-content">
+                            <p>Phản xạ giảm áp là cơ chế điều hòa thần kinh nhanh và quan trọng nhất, giúp ổn định huyết áp trong từng giây. Nó hoạt động như một hệ thống phản hồi âm tính.</p>
+                            <strong>Các thành phần của cung phản xạ:</strong>
+                            <ul>
+                                <li><strong>Bộ phận nhận cảm (Receptor):</strong> Là các Baroreceptor, những đầu mút thần kinh nhạy cảm với sự căng, nằm ở thành quai động mạch chủ và xoang động mạch cảnh.</li>
+                                <li><strong>Đường truyền vào:</strong> Xung động từ xoang cảnh theo dây thần kinh Hering (nhánh của dây IX), từ quai động mạch chủ theo dây thần kinh Cyon (nhánh của dây X) về hành não.</li>
+                                <li><strong>Trung tâm xử lý:</strong> Trung tâm vận mạch ở hành não.</li>
+                                <li><strong>Đường truyền ra:</strong> Qua hệ thần kinh tự chủ (giao cảm và phó giao cảm).</li>
+                            </ul>
+                            <strong>Cơ chế hoạt động:</strong>
+                            <ul>
+                                <li><strong>Khi huyết áp tăng:</strong> Thành mạch bị căng ra -> kích thích Baroreceptor -> tăng xung động truyền về hành não -> Ức chế trung tâm giao cảm và kích thích trung tâm phó giao cảm (dây X) -> Kết quả: tim đập chậm, giảm sức co bóp, giãn mạch -> Huyết áp giảm về bình thường.</li>
+                                <li><strong>Khi huyết áp giảm (ví dụ khi đứng dậy đột ngột):</strong> Thành mạch giảm căng -> giảm xung động truyền về hành não -> Giảm ức chế trung tâm giao cảm và giảm kích thích dây X -> Kết quả: tim đập nhanh, tăng sức co bóp, co mạch -> Huyết áp tăng lên về bình thường.</li>
+                            </ul>
+                             <strong>Ý nghĩa lâm sàng:</strong> Ở người già, độ nhạy của baroreceptor giảm, giải thích tại sao họ dễ bị hạ huyết áp tư thế. Nghiệm pháp xoa xoang cảnh có thể kích thích phản xạ này để cắt cơn nhịp nhanh trên thất.
+                        </div>
+                    </details>
+                </div>
+                <div class="card animate-on-scroll" style="transition-delay: 150ms;">
+                    <h3 class="text-xl font-bold mb-4 text-[var(--color-primary)]">Điều Hòa Chậm: Hệ RAAS</h3>
+                    <p class="mb-4 text-gray-600">Khi máu đến thận giảm, hệ Renin-Angiotensin-Aldosterone được hoạt hóa, gây co mạch mạnh và giữ muối nước để nâng huyết áp lên.</p>
+                     <details>
+                        <summary>✨ Giải thích sâu về Hệ RAAS</summary>
+                        <div class="details-content">
+                            <p>Hệ Renin-Angiotensin-Aldosterone (RAAS) là cơ chế điều hòa thể dịch mạnh mẽ, có vai trò trung tâm trong việc điều hòa huyết áp dài hạn.</p>
+                            <strong>Chuỗi hoạt hóa:</strong>
+                            <ol>
+                                <li><strong>Kích hoạt:</strong> Khi huyết áp giảm hoặc lưu lượng máu đến thận giảm, các tế bào cạnh cầu thận sẽ tiết ra enzyme <strong>Renin</strong>.</li>
+                                <li><strong>Bước 1:</strong> Renin vào máu và chuyển hóa <strong>Angiotensinogen</strong> (một protein do gan sản xuất) thành <strong>Angiotensin I</strong> (ít hoạt tính).</li>
+                                <li><strong>Bước 2:</strong> Khi Angiotensin I đi qua phổi, nó được <strong>Enzyme chuyển Angiotensin (ACE)</strong> chuyển hóa thành <strong>Angiotensin II</strong> (có hoạt tính sinh học rất mạnh).</li>
+                            </ol>
+                            <strong>Tác dụng của Angiotensin II:</strong>
+                            <ul>
+                                <li><strong>Co mạch mạnh:</strong> Là chất co mạch mạnh nhất trong cơ thể, gây co các tiểu động mạch và làm tăng sức cản ngoại vi, dẫn đến tăng huyết áp tức thì.</li>
+                                <li><strong>Kích thích vỏ thượng thận:</strong> Thúc đẩy lớp cầu của vỏ thượng thận tiết ra <strong>Aldosterone</strong>.</li>
+                                <li><strong>Tác dụng của Aldosterone:</strong> Aldosterone tác động lên ống lượn xa và ống góp của thận, làm tăng tái hấp thu Natri (Na+) và nước, đồng thời tăng bài tiết Kali (K+). Việc giữ muối và nước này làm tăng thể tích máu, giúp nâng huyết áp về lâu dài.</li>
+                                <li><strong>Các tác dụng khác:</strong> Kích thích cảm giác khát, tăng tiết ADH (hormon chống bài niệu).</li>
+                            </ul>
+                            <strong>Ý nghĩa lâm sàng:</strong> Hệ RAAS là mục tiêu chính của nhiều nhóm thuốc điều trị tăng huyết áp và suy tim, bao gồm thuốc ức chế men chuyển (ACEI), thuốc chẹn thụ thể Angiotensin II (ARB), và thuốc kháng Aldosterone.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section id="clinical-case" class="mb-16">
+            <h2 class="section-title animate-on-scroll">IV. Kiến Thức Lâm Sàng Tương Tác</h2>
+            <div class="card text-center animate-on-scroll">
+                <h3 class="text-xl font-bold mb-4 text-[var(--color-primary)]">Thử Thách Với Case Lâm Sàng</h3>
+                <p class="mb-6 text-gray-600">Nhấn nút bên dưới để xem một case lâm sàng mẫu, giúp bạn vận dụng kiến thức đã học.</p>
+                <button id="generate-case-btn" class="gemini-btn text-lg px-6 py-3">✨ Hiển thị Case Lâm Sàng</button>
+                <div id="case-result-container" class="mt-6 p-4 border border-gray-200 rounded-lg text-left hidden">
+                    <div id="case-content" class="leading-relaxed">
+                        <p><strong>Tình huống:</strong> Bệnh nhân nam, 68 tuổi, tiền sử tăng huyết áp 10 năm, vào viện vì khó thở tăng dần, phải ngồi dậy để thở, và phù hai chân. </p>
+                        <p><strong>Dấu hiệu:</strong> Khám thấy HA 150/95 mmHg, nhịp tim 98 l/p, tĩnh mạch cổ nổi, phổi có ran ẩm hai đáy.</p>
+                        <p class="mt-4"><strong>Câu hỏi:</strong> Hiện tượng ran ẩm ở phổi của bệnh nhân này được giải thích bởi cơ chế sinh lý nào sau đây?</p>
+                        <ul class="list-disc list-inside mt-2">
+                            <li>A) Tăng áp suất keo huyết tương.</li>
+                            <li>B) Tăng áp suất thủy tĩnh mao mạch phổi.</li>
+                            <li>C) Giảm áp suất thủy tĩnh mao mạch phổi.</li>
+                            <li>D) Tắc nghẽn mạch bạch huyết phổi.</li>
+                        </ul>
+                        <div class="mt-4">
+                            <p><strong>Đáp án: B</strong></p>
+                            <p><strong>Giải thích:</strong> Suy tim trái do tăng huyết áp lâu ngày làm giảm khả năng tống máu của thất trái, gây ứ máu ngược dòng lên nhĩ trái và các tĩnh mạch phổi. Điều này làm tăng áp suất thủy tĩnh trong mao mạch phổi, đẩy dịch từ lòng mạch vào phế nang, gây phù phổi và biểu hiện lâm sàng là ran ẩm khi nghe phổi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-16 py-6 border-t border-gray-300">
+            <p class="text-sm text-gray-600 font-semibold">Dữ liệu được biên soạn bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const themeColors = {
+            primary: 'rgba(0, 95, 115, 1)',
+            secondary: 'rgba(10, 147, 150, 1)',
+            accent: 'rgba(148, 210, 189, 1)',
+            highlight: 'rgba(238, 155, 0, 1)',
+            danger: 'rgba(174, 32, 18, 1)',
+            text: 'rgba(33, 37, 41, 1)',
+            background: '#F8F9FA'
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const defaultChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: {
+                duration: 1000,
+                easing: 'easeInOutQuad'
+            },
+            plugins: {
+                legend: {
+                    labels: { color: themeColors.text, font: { family: "'Inter', sans-serif" } }
+                },
+                tooltip: {
+                    callbacks: { title: tooltipTitleCallback },
+                    backgroundColor: 'rgba(0,0,0,0.7)',
+                    titleFont: { weight: 'bold' },
+                    bodyFont: { size: 12 },
+                    padding: 10,
+                    cornerRadius: 4
+                }
+            },
+            scales: {
+                y: { ticks: { color: themeColors.text }, grid: { color: '#e9ecef' } },
+                x: { ticks: { color: themeColors.text }, grid: { display: false } }
+            }
+        };
+
+        // Cardiac Cycle Chart
+        const cycleLabels = [0, 0.1, 0.15, 0.3, 0.4, 0.5, 0.8];
+        new Chart(document.getElementById('cardiacCycleChart').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: cycleLabels,
+                datasets: [
+                    { label: 'Áp suất ĐM chủ (mmHg)', data: [{x:0,y:80}, {x:0.1,y:80}, {x:0.2,y:120}, {x:0.4,y:100}, {x:0.8,y:80}], borderColor: themeColors.danger, yAxisID: 'yPressure', tension: 0.4, borderWidth: 2.5 },
+                    { label: 'Áp suất thất trái (mmHg)', data: [{x:0,y:5}, {x:0.1,y:5}, {x:0.15,y:85}, {x:0.25,y:125}, {x:0.4,y:5}, {x:0.8,y:5}], borderColor: themeColors.primary, backgroundColor: 'rgba(0, 95, 115, 0.1)', fill: true, yAxisID: 'yPressure', tension: 0.4, borderWidth: 2.5 },
+                    { label: 'Áp suất nhĩ trái (mmHg)', data: [{x:0,y:5}, {x:0.1,y:8}, {x:0.2,y:5}, {x:0.4,y:7}, {x:0.5,y:2}, {x:0.8,y:5}], borderColor: themeColors.secondary, yAxisID: 'yPressure', tension: 0.4, borderWidth: 2 },
+                    { label: 'Thể tích thất (ml)', data: [{x:0,y:110}, {x:0.1,y:110}, {x:0.15,y:110}, {x:0.4,y:40}, {x:0.5,y:40}, {x:0.8,y:110}], borderColor: themeColors.highlight, yAxisID: 'yVolume', tension: 0.4, borderWidth: 2, borderDash: [5, 5] },
+                    { label: 'ECG', data: [{x:0,y:-60}, {x:0.05,y:-55}, {x:0.1,y:-60}, {x:0.12,y:-65}, {x:0.15,y:-40}, {x:0.18,y:-65}, {x:0.4,y:-55}, {x:0.5,y:-60}], borderColor: '#6c757d', yAxisID: 'yECG', tension: 0.1, borderWidth: 1.5 },
+                    { label: 'Tiếng tim', data: [{x:0.1,y:-80}, {x:0.11,y:-75}, {x:0.12,y:-80}, {x:0.4,y:-80}, {x:0.41,y:-77}, {x:0.42,y:-80}], type: 'bar', backgroundColor: 'rgba(0,0,0,0.3)', yAxisID: 'yECG' }
+                ]
+            },
+            options: { ...defaultChartOptions, interaction: { mode: 'index', intersect: false }, scales: { x: { type: 'linear', title: { display: true, text: 'Thời gian (giây)' } }, yPressure: { type: 'linear', position: 'left', title: { display: true, text: 'Áp suất (mmHg)' }, max: 140, min: 0 }, yVolume: { type: 'linear', position: 'right', title: { display: true, text: 'Thể tích (ml)' }, max: 140, min: 0, grid: { drawOnChartArea: false } }, yECG: { display: false, min: -100, max: 0 } }, plugins: { ...defaultChartOptions.plugins, tooltip: { callbacks: { title: (context) => `Thời gian: ${context[0].label}s` } } } }
+        });
+
+        // BP Factors Chart
+        new Chart(document.getElementById('bpFactorsChart').getContext('2d'), {
+            type: 'radar',
+            data: {
+                labels: ['Cung lượng tim', 'Sức cản (1/r⁴)', 'Thể tích máu', 'Độ quánh máu', 'Tính đàn hồi'],
+                datasets: [{ label: 'Mức độ ảnh hưởng đến Huyết áp', data: [8, 10, 6, 4, 7], backgroundColor: 'rgba(10, 147, 150, 0.2)', borderColor: themeColors.secondary, pointBackgroundColor: themeColors.secondary, pointBorderColor: '#fff', pointHoverBackgroundColor: '#fff', pointHoverBorderColor: themeColors.secondary }]
+            },
+            options: { ...defaultChartOptions, scales: { r: { angleLines: { color: '#e9ecef' }, grid: { color: '#e9ecef' }, pointLabels: { font: { size: 12, weight: 'bold' }, color: themeColors.text }, ticks: { display: false, backdropColor: 'transparent' } } } }
+        });
+
+        // Static content toggle
+        const generateCaseBtn = document.getElementById('generate-case-btn');
+        const caseResultContainer = document.getElementById('case-result-container');
+        generateCaseBtn.addEventListener('click', () => {
+            caseResultContainer.classList.toggle('hidden');
+            if (!caseResultContainer.classList.contains('hidden')) {
+                generateCaseBtn.textContent = '✨ Ẩn Case Lâm Sàng';
+            } else {
+                generateCaseBtn.textContent = '✨ Hiển thị Case Lâm Sàng';
+            }
+        });
+
+        // Animation on scroll
+        const animatedElements = document.querySelectorAll('.animate-on-scroll');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        animatedElements.forEach(el => {
+            observer.observe(el);
+        });
+
+        // Animated counters
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const animateCounter = (el) => {
+            const target = +el.dataset.target;
+            const duration = 1500;
+            const stepTime = 20;
+            const steps = duration / stepTime;
+            const increment = target / steps;
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    clearInterval(timer);
+                    current = target;
+                }
+                if (target % 1 !== 0) { // Check if target is a float
+                    el.textContent = current.toFixed(1);
+                } else {
+                    el.textContent = Math.ceil(current);
+                }
+            }, stepTime);
+        }
+        
+        const statObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        statNumbers.forEach(el => {
+            statObserver.observe(el);
+        });
+
+    </script>
+</body>
+</html>
